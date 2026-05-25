@@ -241,7 +241,7 @@ Output strict JSON per listing:
 ### Step 6 — Persist
 
 For every scored listing (all scores):
-- Append to `state/prices.jsonl` via `PricesStore.add(profile_name, listing, typical_price)`.
+- Append to `state/prices.jsonl` via `PricesStore.add(profile_name, listing, scored_listing.typical_price)`.
 - Append `(source, listing_id)` to `state/seen.jsonl` via `SeenStore.add(...)`.
 
 Skip if `--dry-run`.
