@@ -1,0 +1,19 @@
+[email]
+to = "arkhorikami@yahoo.com"
+from = "arkhorikami@yahoo.com"
+smtp_host = "smtp.mail.yahoo.com"
+smtp_port = 587
+password_file = "secrets/smtp_password.txt"
+
+[schedule]
+morning_hour = 7
+evening_hour = 19
+
+[sources]
+zillow_enabled = true
+redfin_enabled = true
+realtor_enabled = true
+craigslist_enabled = true
+
+[llm]
+worth_a_look_min_score = 4
