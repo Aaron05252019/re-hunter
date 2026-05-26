@@ -26,8 +26,11 @@ def parse_watchlist(text: str) -> list[SearchProfile]:
     for block in blocks:
         lines = block.strip().split('\n')
         name = lines[0].strip()
+        if not name:
+            raise ValueError("Profile has empty name (check your ## headings)")
         raw = '\n'.join(lines[1:])
         kv = _parse_kv(raw)
+        _req(kv, 'type', name)
         profiles.append(SearchProfile(
             name=name,
             location=_req(kv, 'location', name),

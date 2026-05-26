@@ -67,3 +67,9 @@ def test_profile_hash_is_stable():
     profiles1 = parse_watchlist(VALID_WATCHLIST)
     profiles2 = parse_watchlist(VALID_WATCHLIST)
     assert profiles1[0].profile_hash == profiles2[0].profile_hash
+
+
+def test_missing_type_field_raises():
+    bad = "## Test\n- location: Austin, TX\n- max_price: 300000\n- min_beds: 2\n- min_baths: 1\n- sources: zillow\n"
+    with pytest.raises(ValueError, match="type"):
+        parse_watchlist(bad)
